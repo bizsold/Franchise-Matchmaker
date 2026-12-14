@@ -1343,7 +1343,13 @@ function renderQuestion() {
 function renderTable(matches, options = {}) {
   if (!matches.length) return "<p>No matches.</p>";
   const { backup = false } = options;
-  const rows = matches.map((b) => `
+  // Shuffle each table independently without changing the matching results.
+  const displayOrder = [...matches];
+  for (let i = displayOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [displayOrder[i], displayOrder[j]] = [displayOrder[j], displayOrder[i]];
+  }
+  const rows = displayOrder.map((b) => `
     <tr>
       <td>${escapeHTML(b.name)}${b.booked_today ? '<span class="match-booked-today-badge">Previously booked today</span>' : ''}</td>
       <td>$${b.minLiquid.toLocaleString()}</td>
